@@ -21,6 +21,56 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## API authorization
+
+Student CRUD routes require an authenticated user with the `admin` role. Subject routes are public in the current API. New registrations receive the default `user` role.
+
+To create an admin securely, set `ADMIN_NAME`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` in your local `.env` file, then run:
+
+```bash
+php artisan migrate
+php artisan db:seed --class=AdminUserSeeder
+```
+
+The seeder promotes the configured existing account or creates it if it does not exist. Do not commit the real `.env` file or admin password.
+
+## Run Nexcent with the Laravel API
+
+In PowerShell, start Laravel from `C:\xampp\htdocs\BaiTapDataBaseLaravel`:
+
+```powershell
+Set-Location C:\xampp\htdocs\BaiTapDataBaseLaravel
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+In a second terminal, start Nexcent from `C:\xampp\htdocs\Nexcent_JS`:
+
+```powershell
+Set-Location C:\xampp\htdocs\Nexcent_JS
+npm install
+npm run dev
+```
+
+The frontend reads `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000` from `.env.local`. The checked-in `.env.example` documents this local setting.
+
+The homepage loads the public `GET /api/subject` endpoint. To try login, first create a local account with the existing registration endpoint, replacing the placeholders with your own credentials:
+
+```powershell
+curl.exe -X POST http://127.0.0.1:8000/api/register -H "Accept: application/json" -H "Content-Type: application/json" -d '{"name":"Local Demo","email":"YOUR_EMAIL","password":"YOUR_PASSWORD","password_confirmation":"YOUR_PASSWORD"}'
+```
+
+Then test login:
+
+```powershell
+curl.exe -X POST http://127.0.0.1:8000/api/login -H "Accept: application/json" -H "Content-Type: application/json" -d '{"email":"YOUR_EMAIL","password":"YOUR_PASSWORD"}'
+```
+
+The login form also verifies the returned Sanctum access token with `GET /api/me`. Do not commit local credentials or tokens.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.

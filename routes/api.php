@@ -20,13 +20,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
         Route::delete('/{id}', [StudentController::class, 'destroy']);
     });
 
-    Route::prefix('/subject')->group(function () {
-        Route::get('/', [SubjectController::class, 'index']);
-        Route::get('/{id}', [SubjectController::class, 'show']);
-        Route::post('/', [SubjectController::class, 'create']);
-        Route::put('/{id}', [SubjectController::class, 'update']);
-        Route::delete('/{id}', [SubjectController::class, 'destroy']);
-    });
+
 });
 
 Route::middleware(['auth:sanctum', 'ability:access-api'])->group(function () {
@@ -36,3 +30,11 @@ Route::middleware(['auth:sanctum', 'ability:access-api'])->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
 });
+
+    Route::prefix('/subject')->group(function () {
+        Route::get('/', [SubjectController::class, 'index']);
+        Route::get('/{id}', [SubjectController::class, 'show']);
+        Route::post('/', [SubjectController::class, 'create']);
+        Route::put('/{id}', [SubjectController::class, 'update']);
+        Route::delete('/{id}', [SubjectController::class, 'destroy']);
+    });
